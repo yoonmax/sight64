@@ -7,7 +7,7 @@ xcuserdata/
 
 # Large or separately licensed assets (fetched by scripts/)
 engine/nnue/*.nnue
-models/
+models/*
 !models/README.md
 
 # Research data and runs
