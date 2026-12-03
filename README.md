@@ -198,7 +198,8 @@ and accessibility work. Don't use it where engine assistance isn't allowed. It h
 
 ## License
 
-The project license is still to be chosen by the author. Stockfish is
-GPL-3.0, so any distributed build that includes it must be GPL-3.0
-compatible. ChessQ models are PolyForm Noncommercial and are not bundled.
+sight64 is licensed under the **GNU General Public License v3.0** (see
+[LICENSE](LICENSE)), the same license as the Stockfish engine it includes.
+The ChessQ models are licensed separately under PolyForm Noncommercial and
+are not bundled.
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
