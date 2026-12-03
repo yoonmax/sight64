@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  swift:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Stockfish NNUE network
+        run: scripts/fetch_nnue.sh
+      - name: Build and test (core, engine, vision, UI)
+        run: scripts/test.sh
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy opencv-python-headless python-chess pytest
+      - run: cd vision-research && pytest -q tests

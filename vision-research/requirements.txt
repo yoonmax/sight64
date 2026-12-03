@@ -1,0 +1,17 @@
+# Python 3.12. Versions installed and used on 2026-12-02.
+# coremltools 9.0 is tested up to torch 2.7; for Core ML export prefer
+# torch==2.7.* (training and evaluation ran with 2.15.0).
+torch==2.15.0
+torchvision==0.29.2
+onnxruntime==1.32.0
+coremltools==9.0
+opencv-python-headless==5.1.0
+numpy==2.5.5
+python-chess==1.11.2
+onnx
+pillow
+safetensors
+huggingface_hub
+pyyaml
+tqdm
+pytest

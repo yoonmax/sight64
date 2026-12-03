@@ -1,0 +1,36 @@
+Machine: Apple M4 Pro, 14 cores, macOS Version 26.7.3 (Build 25G342)
+Split chessred2k/val: evaluating 330 images; Lite loaded, Nano loaded
+  25/330
+  50/330
+  75/330
+  100/330
+  125/330
+  150/330
+  175/330
+  200/330
+  225/330
+  250/330
+  275/330
+  300/330
+  325/330
+
+## Board localization (330 images)
+found a board: 330/330 (100.0%)
+all 4 corners within 0.5 square of ground truth: 305/330 (92.4%)
+corner error (squares): median 0.08, p90 0.21
+detection time: median 30.1 ms, p90 34.0 ms
+
+## Recognition
+| variant | n | exact board | mean squares | occupancy exact | median ms | p90 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| lite-full | 330 | 329 (99.7%) | 64.00/64 | 100.0% | 62.5 | 66.4 |
+| lite-detcrop | 330 | 323 (97.9%) | 63.65/64 | 98.2% | 45.5 | 49.2 |
+| nano-gtcrop | 330 | 308 (93.3%) | 63.69/64 | 95.5% | 10.4 | 13.0 |
+| nano-detcrop | 330 | 304 (92.1%) | 63.24/64 | 94.2% | 10.4 | 13.3 |
+lite-full confidence ≥ 0.50: 330/330 images claimed, 1 wrong (false-confirmation rate 0.3%)
+lite-full confidence ≥ 0.80: 329/330 images claimed, 1 wrong (false-confirmation rate 0.3%)
+lite-full confidence ≥ 0.95: 328/330 images claimed, 1 wrong (false-confirmation rate 0.3%)
+nano-detcrop confidence ≥ 0.50: 316/330 images claimed, 12 wrong (false-confirmation rate 3.8%)
+nano-detcrop confidence ≥ 0.80: 305/330 images claimed, 9 wrong (false-confirmation rate 3.0%)
+nano-detcrop confidence ≥ 0.95: 299/330 images claimed, 8 wrong (false-confirmation rate 2.7%)
+per-image results → benchmarks/results/chessred2k-val.json

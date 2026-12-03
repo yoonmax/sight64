@@ -1,0 +1,79 @@
+# XcodeGen spec for the sight64 iOS app.  Generate with:
+#   brew install xcodegen && cd ios && xcodegen generate && open sight64.xcodeproj
+name: sight64
+options:
+  bundleIdPrefix: app.sight64
+  deploymentTarget:
+    iOS: "17.2"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    # Leave empty for Meta Developer Mode; set for production release channels.
+    META_APP_ID: ""
+    CLIENT_TOKEN: ""
+packages:
+  sight64:
+    path: ..
+  MetaWearablesDAT:
+    url: https://github.com/meta/meta-wearables-dat-ios
+    exactVersion: 1.1.0
+targets:
+  sight64:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sight64/App
+        excludes: ["Info.plist", "Sight64.entitlements"]
+      - path: ../engine/nnue
+        buildPhase: resources
+        type: folder
+        optional: true
+      - path: ../models/cq-nano-384-v6-coreml-fp16-r1.mlpackage
+        optional: true
+      - path: ../models/cq-vit-s-644-v6-seed1-coreml-fp16-r1.mlpackage
+        optional: true
+      - path: ../sample-data/mock-board.mp4
+        buildPhase: resources
+        optional: true
+    info:
+      path: Sight64/App/Info.plist
+    entitlements:
+      path: Sight64/App/Sight64.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sight64.ios
+        PRODUCT_NAME: sight64
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+    dependencies:
+      - package: sight64
+        product: Sight64Core
+      - package: sight64
+        product: Sight64UI
+      - package: MetaWearablesDAT
+        product: MWDATCore
+      - package: MetaWearablesDAT
+        product: MWDATCamera
+      - package: MetaWearablesDAT
+        product: MWDATInputs
+      - package: MetaWearablesDAT
+        product: MWDATMockDevice
+  sight64UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Sight64UITests]
+    dependencies:
+      - target: sight64
+schemes:
+  sight64:
+    build:
+      targets:
+        sight64: all
+        sight64UITests: [test]
+    test:
+      targets: [sight64UITests]

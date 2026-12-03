@@ -1,0 +1,26 @@
+# Build output
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+
+# Large or separately licensed assets (fetched by scripts/)
+engine/nnue/*.nnue
+models/
+!models/README.md
+
+# Research data and runs
+vision-research/.venv/
+vision-research/datasets/chessred/
+vision-research/datasets/own/
+vision-research/runs/
+vision-research/exports/
+__pycache__/
+*.pyc
+
+# Private camera data never belongs in git
+sample-data/private/
+*.mov
+
+.DS_Store

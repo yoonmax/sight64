@@ -1,0 +1,19 @@
+Machine: Apple M4 Pro, 14 cores, macOS Version 26.7.3 (Build 25G342)
+threads=1 profile=Fast movetime=  400ms  mean nps=    1349k  depths=20,18,19,25
+threads=1 profile=Balanced movetime= 1500ms  mean nps=    1328k  depths=21,20,20,24
+threads=1 depth 12 from start: 16 ms (best e2e4)
+threads=1 depth 16 from start: 63 ms (best e2e4)
+threads=1 depth 20 from start: 497 ms (best e2e4)
+threads=1 preempt long search → new result: 1.0 ms
+threads=2 profile=Fast movetime=  400ms  mean nps=    2827k  depths=22,19,20,25
+threads=2 profile=Balanced movetime= 1500ms  mean nps=    2839k  depths=23,19,21,28
+threads=2 depth 12 from start: 8 ms (best e2e4)
+threads=2 depth 16 from start: 72 ms (best e2e4)
+threads=2 depth 20 from start: 279 ms (best e2e4)
+threads=2 preempt long search → new result: 1.2 ms
+threads=4 profile=Fast movetime=  400ms  mean nps=    6222k  depths=21,19,18,27
+threads=4 profile=Balanced movetime= 1500ms  mean nps=    5664k  depths=24,19,21,28
+threads=4 depth 12 from start: 21 ms (best e2e4)
+threads=4 depth 16 from start: 95 ms (best e2e4)
+threads=4 depth 20 from start: 313 ms (best e2e4)
+threads=4 preempt long search → new result: 1.0 ms

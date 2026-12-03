@@ -1,0 +1,15 @@
+# Reproducible configuration for train_square_classifier.py.
+# Paths are relative to vision-research/.
+seed: 64
+arch: mobilenet_v3_small
+train_manifest: datasets/chessred/manifest-chessred2k-train.json
+val_manifest: datasets/chessred/manifest-chessred2k-val.json
+crop: 96            # pixels per square crop
+board_px: 512       # rectified board size
+boards_per_batch: 4 # 4 boards = 256 square crops
+epochs: 12
+lr: 0.0008
+weight_decay: 0.0001
+empty_weight: 0.3
+workers: 4
+output_dir: runs/square_classifier
